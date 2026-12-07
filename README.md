@@ -1,40 +1,62 @@
-MNIST Convolutional Neural Network (CNN) Lab
+# FML image classification workshop — repaired project
 
-Learning Objectives:
+This project contains all seven course notebooks and their challenge solutions.
+The setup helpers are inside each notebook. No workshop_utils.py file is required.
 
-- Understand the architecture and training process of Convolutional Neural Networks (CNNs) using Keras and TensorFlow.
-- Learn how to preprocess image data for use in deep learning models.
-- Compare the performance of CNNs to dense (fully connected) neural networks on the MNIST digit classification task.
-- Gain experience with model evaluation, prediction, and saving/exporting models in modern Keras.
+## Start
 
-Instructions:
+1. Extract the entire ZIP and open the extracted project folder in VS Code.
+2. Select your Python 3.12 environment. Your existing TensorFlow 2.19 / Keras 3.10
+   environment is supported. If dependencies are missing, run:
+   python -m pip install -r requirements.txt
+3. Open a notebook in CourseNotebooks, restart its kernel, and choose Run All.
+4. Keep the data folder beside CourseNotebooks. Prepared real cat/dog images are
+   included, so this folder does not need to be downloaded again.
 
-This notebook provides a step-by-step guide to building, training, and evaluating a CNN for the MNIST handwritten digit dataset. You will:
+The notebooks use project-relative discovery and absolute paths after setup.
+They create model folders before saving. All image splits are checked before use.
+Existing complete splits are reused; incomplete splits are backed up before repair.
+MNIST and ImageNet weights may download automatically on their first use.
 
-- Explore the MNIST dataset and visualize sample images.
-- Build and train a CNN model for digit classification.
-- Compare the CNN's performance to a dense neural network.
-- Practice making predictions and interpreting model outputs.
-- Learn about saving and exporting models in Keras 3.
+## Data
 
-Assignment Preparation:
+The included Microsoft Cats vs Dogs images are prepared as RGB JPEG files:
+- train: 1,000 cats and 1,000 dogs
+- validation: 500 cats and 500 dogs
+- test: 1,000 cats and 1,000 dogs
 
-This notebook is your starting point for a future assignment on Convolutional Neural Networks and image classification.
+The manifest records which source image produced each prepared image.
+The full Microsoft archive and unused raw images are omitted to keep the ZIP smaller.
+Source data: https://www.microsoft.com/en-us/download/details.aspx?id=54765
+Preparation reference: https://keras.io/examples/vision/image_classification_from_scratch/
+Dataset license: Community Data License Agreement — Permissive, Version 2.0.
+The original license text is included under data/DATA_LICENSE.pdf.
 
-- You will use the concepts and code patterns from this lab to tackle a more advanced classification problem: distinguishing between images of dogs and cats.
-- Make sure you understand each step, as you will be asked to adapt and extend this workflow for the dogs/cats dataset in your assignment.
+## Training and validation
 
-Next Steps:
+Normal execution keeps the original epoch settings. Run All includes the original
+examples and the challenge experiments, so CNN/VGG training can take hours on a CPU.
+For a quick execution check, set VALIDATION_MODE = True in the setup cell, after its
+environment-variable assignment. This runs one epoch per fit with the same datasets.
+The challenge bonuses are included; set RUN_BONUS = False if you want to skip them.
 
-- Look at the 11 topics in the **ConvolutionalNeuralNetworks notebook**.
-- Hit the links in the table, run the demos, and understand the CNN architectures.
-- Open and read the 7 notebooks in the **CourseNotebooks folder**.
-- Execute all the code cells and answer the challenge questions in each notebook.
-- Experiment with changing the model architecture, training parameters, or data preprocessing to see how it affects performance.
-- Save your work and keep this notebook for reference when you begin the dogs/cats classification assignment.
+Saved notebook outputs come from the reported execution check, using actual MNIST
+and Microsoft cat/dog images, real ImageNet weights, and one epoch per experiment.
+These outputs verify execution and are not final model-quality conclusions.
+For your final analysis, rerun the normal training and read the resulting curves.
 
-----------------------------------------
+## Repairs
 
-Happy Learning!
+- Embedded setup removes the missing-helper-file error.
+- Unified project/data/model paths work from the project or CourseNotebooks folder.
+- MNIST uses model.export for inference and tf.saved_model.load(...).serve to reload.
+- An uncompiled model copy is exported to avoid serializing training state.
+- Image preparation supports Kaggle flat names, PetImages folders and local ZIPs.
+- Corrupt and exact duplicate source files within each class are skipped.
+- The compact requirements file avoids Windows-only packages and unrelated tools.
+- requirements_original.txt preserves the previous package list for reference.
+- Generated models are recreated by the notebooks and are not bundled in this ZIP.
 
-If you have questions, refer to the Keras and TensorFlow documentation or ask your instructor for guidance.
+Model architectures and challenge questions have been kept. Necessary setup,
+paths and export operations have been repaired. New code uses simple English
+and short comments. The original course README is kept as README_course_original.md.
